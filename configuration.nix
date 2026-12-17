@@ -30,6 +30,9 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  
+  services.flatpak.enable = true;
+    
 
    # Permite que o Nautilus detecte volumes, rede e lixeira
   services.gvfs.enable = true;
@@ -67,7 +70,7 @@
   services.xserver.enable = true;
 
   # Display Manager e sessão padrão configurados para o Umbriel
-  services.xserver.displayManager.lightdm.enable = true;
+  services.displayManager.ly.enable = true;
   services.displayManager.defaultSession = "umbriel";
   # services.desktopManager.pantheon.enable = true;
 
@@ -120,6 +123,15 @@
   environment.systemPackages = with pkgs; [
     kitty
     gnome-boxes
+    google-chrome
+    nautilus
+    podman 
+    distrobox
+    fastfetch
+    obs-studio
+    vim
+    nodejs
+    zed-editor
   ];
 
   system.stateVersion = "26.05"; # Did you read the comment?
