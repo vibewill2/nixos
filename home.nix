@@ -13,7 +13,7 @@
    
     # GNOME
     gnome-boxes
-    nautilus
+    
 
     # Navegador
     google-chrome
