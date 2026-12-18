@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       inputs.umbriel.nixosModules.default
       inputs.noctalia.nixosModules.default
+      inputs.luciole.nixosModules.default
       ./home.nix
     ];
 
@@ -28,7 +29,8 @@
   };
 
   networking.hostName = "nixos"; # Define your hostname.
-  
+  # Gerenciador de arquivos #########
+  programs.luciole.enable = true;
   
  
   # Enable networking
