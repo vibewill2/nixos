@@ -1,1 +1,2 @@
 sudo nixos-rebuild switch --flake .#nixos
+nh os switch
