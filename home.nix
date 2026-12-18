@@ -10,6 +10,11 @@
     kitty
     fastfetch
     cava
+    metasploit
+    nmap
+    cmatrix
+    btop
+    fish    
    
     # GNOME
     gnome-boxes
@@ -31,15 +36,23 @@
     # Editores
     vim
     vscode
+    neovim    
 
     # Desenvolvimento
     nodejs
-
+    nil
+    lua 
+    ruby
+    gcc  
+  
     # Jogos
     heroic
 
     # Downloads
     qbittorrent
+    
+    # Usb
+    mediawriter
 
   ];
 }
