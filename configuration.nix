@@ -87,7 +87,7 @@
   services.xserver.enable = true;
 
   # Display Manager e sessão padrão configurados para o Umbriel
-  services.displayManager.ly.enable = true;
+  services.displayManager.noctalia-greeter.enable = true;
   services.displayManager.defaultSession = "umbriel";
 
 
