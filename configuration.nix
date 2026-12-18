@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       inputs.umbriel.nixosModules.default
       inputs.noctalia.nixosModules.default
+      ./home.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -27,10 +28,13 @@
   };
 
   networking.hostName = "nixos"; # Define your hostname.
-
+  
+  
+ 
   # Enable networking
   networking.networkmanager.enable = true;
   
+  # Meu Flatpak ------------  
   services.flatpak.enable = true;
    
   programs.nh = {
@@ -83,7 +87,7 @@
   # Display Manager e sessão padrão configurados para o Umbriel
   services.displayManager.ly.enable = true;
   services.displayManager.defaultSession = "umbriel";
-  # services.desktopManager.pantheon.enable = true;
+
 
   # Enable Umbriel and Noctalia Shell
   programs.umbriel.enable = true;
@@ -132,18 +136,8 @@
 
   # Pacotes instalados no sistema (incluindo Kitty para o Umbriel)
   environment.systemPackages = with pkgs; [
-    kitty
-    gnome-boxes
-    google-chrome
-    nautilus
-    podman 
-    distrobox
-    fastfetch
-    obs-studio
-    vim
-    nodejs
-    zed-editor
-    mpvpaper
+   
+  
   ];
 
   system.stateVersion = "26.05"; # Did you read the comment?
