@@ -32,7 +32,18 @@
   networking.networkmanager.enable = true;
   
   services.flatpak.enable = true;
-    
+   
+  programs.nh = {
+    enable = true;
+    flake = "/etc/nixos";
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep-since 4d --keep 3";
+    };
+  }; 
+
+   
 
    # Permite que o Nautilus detecte volumes, rede e lixeira
   services.gvfs.enable = true;
