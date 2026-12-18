@@ -202,7 +202,8 @@ numlock_toggle = true
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+B" = "spawn google-chrome"
-"Mod+E" = "spawn nautilus"
+"Mod+Y" = "spawn noctalia msg panel-open ishan0121/wallpaper-deck:picker"
+"Mod+E" = "spawn luciole"
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
