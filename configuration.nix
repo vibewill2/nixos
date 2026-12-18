@@ -29,9 +29,15 @@
   };
 
   networking.hostName = "nixos"; # Define your hostname.
+
   # Gerenciador de arquivos #########
   programs.luciole.enable = true;
   
+  # Instala o Fish e configura integrações do sistema
+  programs.fish.enable = true;  
+  
+  # Opcional: define como padrão para todos os usuários normais
+    users.defaultUserShell = pkgs.fish; 
  
   # Enable networking
   networking.networkmanager.enable = true;
@@ -83,8 +89,8 @@
     LC_TIME = "pt_BR.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
+  
+  
 
   # Display Manager e sessão padrão configurados para o Umbriel
   services.displayManager.noctalia-greeter.enable = true;
