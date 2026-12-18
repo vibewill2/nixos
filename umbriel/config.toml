@@ -13,10 +13,10 @@
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
-files = []
+files = ["/run/current-system/sw/share/umbriel/effects/cursor/trail/effect.toml"]
 
 [include.optional]
-files = []
+files = ["noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -146,8 +146,10 @@ radius = 3
 # "Mod+Ctrl+E" = "effect-border-toggle"
 # "Mod+Alt+E" = "effect-border-reset"
 #
-# [effects]
-# border = "pulse"
+# Enable the bundled cursor trail.
+[effects]
+cursor = "trail"
+
 # Draw the border on every decorated, non-urgent, non-fullscreen window, not
 # just the focused one (overview cards included).
 # border_unfocused = true
@@ -199,7 +201,8 @@ numlock_toggle = true
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-
+"Mod+B" = "spawn google-chrome"
+"Mod+E" = "spawn nautilus"
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
@@ -231,7 +234,7 @@ numlock_toggle = true
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
@@ -461,8 +464,21 @@ enabled = true
 delay_ms = 500
 action = "overview-open"
 
-# Window-rule opacity and blur fade on focus changes by default. Disable this
-# independently of border fades, or choose its own duration and curve.
+# Window opacity and blur fade on focus changes by default.
+# Enable drag physics for an elastic, jelly-like feel while moving windows.
+[animation]
+enabled = true
+
+[animation.windows_drag]
+physics = true
+stiffness = 36.0
+# Lower coupling makes the elastic sheet feel softer and more gelatinous.
+coupling = 35.0
+damping = 6.5
+pointer_response = 2.0
+max_displacement_px = 200.0
+settle_after_pause_s = 0.25
+
 # [animation.windows_opacity]
 # enabled = true
 # curve = "spring:1,900"
