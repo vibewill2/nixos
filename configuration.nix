@@ -4,6 +4,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./umbriel.nix
   ];
 
   # Enable Nix Flakes
