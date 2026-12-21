@@ -1,24 +1,19 @@
 {
+  description = "Meu NixOS com Umbriel, Noctalia e Luciole";
+
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    umbriel.url = "github:noctalia-dev/umbriel";
-    noctalia.url = "github:noctalia-dev/noctalia";
     luciole.url = "github:noctalia-dev/luciole";
-
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
+  outputs = { self, nixpkgs, luciole, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
+      system = "x86_64-linux";
 
       modules = [
         ./configuration.nix
-        inputs.noctalia-greeter.nixosModules.default
+        luciole.nixosModules.default
       ];
     };
   };
