@@ -29,8 +29,6 @@
   # Language
   i18n.defaultLocale = "pt_BR.UTF-8";
 
-  # Display server
-  services.xserver.enable = true;
 
   # Umbriel
   services.displayManager.noctalia-greeter.enable = true;
@@ -80,8 +78,15 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "libvirtd" 
     ];
   };
+
+  # virt-manager
+  programs.virt-manager.enable = true;
+  virtualisation.libvirtd.enable = true;
+  
+
 
   # Firefox
   programs.firefox.enable = true;
@@ -112,7 +117,9 @@
     google-chrome
     kitty
     obs-studio
-   
+    neovim
+    gcc
+    fastfetch
   ];
 
   # NixOS version
