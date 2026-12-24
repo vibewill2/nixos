@@ -127,6 +127,9 @@ in
     pkgs.gcc
     pkgs.fastfetch
     pkgs.curl
+    pkgs.adwaita-icon-theme
+    pkgs.hicolor-icon-theme
+    pkgs.papirus-icon-theme
   ];
 
   system.stateVersion = "26.11";
