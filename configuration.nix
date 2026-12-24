@@ -1,8 +1,16 @@
+
 { config, pkgs, ... }:
 
 let
-  luciole = (builtins.getFlake "github:noctalia-dev/luciole/cachix")
-    .packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # NixOS Unstable - canal oficial
+  unstableSrc = builtins.fetchTarball {
+    url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
+  };
+
+  unstable = import unstableSrc {
+    config = config.nixpkgs.config;
+  };
+
 in
 {
   imports = [
@@ -11,16 +19,19 @@ in
 
   # Nix settings
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    trusted-users = [ "root" "vibewill" ];
+
     extra-substituters = [
       "https://noctalia.cachix.org"
     ];
+
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 
   nix.channel.enable = true;
+
   nix.nixPath = [
     "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
     "nixos-config=/etc/nixos/configuration.nix"
@@ -44,11 +55,13 @@ in
     layout = "br";
     variant = "";
   };
+
   console.keyMap = "br-abnt2";
 
   # Audio - PipeWire
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -60,7 +73,12 @@ in
   users.users.vibewill = {
     isNormalUser = true;
     description = "vibewill";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" ];
+
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "libvirtd"
+    ];
   };
 
   # Virtualization
@@ -81,28 +99,36 @@ in
   # Session / Greeter / Shell
   services.displayManager.noctalia-greeter.enable = true;
   services.displayManager.defaultSession = "umbriel";
+
   programs.umbriel.enable = true;
+
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;
   };
 
+  # GVFS
   services.gvfs.enable = true;
 
   # System packages
-  environment.systemPackages = with pkgs; [
-    luciole
-    (python3.withPackages (p: [ p.tomlkit ]))
-    vim
-    wget
-    google-chrome
-    kitty
-    obs-studio
-    neovim
-    gcc
-    fastfetch
-    curl
+  environment.systemPackages = [
+    unstable.luciole
+
+    (pkgs.python3.withPackages (p: [
+      p.tomlkit
+    ]))
+
+    pkgs.vim
+    pkgs.wget
+    pkgs.google-chrome
+    pkgs.kitty
+    pkgs.obs-studio
+    pkgs.neovim
+    pkgs.gcc
+    pkgs.fastfetch
+    pkgs.curl
   ];
 
   system.stateVersion = "26.11";
 }
+
